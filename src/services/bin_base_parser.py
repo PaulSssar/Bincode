@@ -30,7 +30,7 @@ class BinBaseParser:
         if not os.path.isfile(path):
             return None, f'File {path} not found!'
 
-        if not guess_type(path)[0] == 'text/csv':
+        if not self.filename.lower().endswith('.csv'):
             return None, f'Format must be csv!'
 
         return path, ''
@@ -42,9 +42,13 @@ class BinBaseParser:
 
         async with aiofiles.open(path, mode='r', encoding='utf-8', newline='') as reader:
             async for row in AsyncReader(reader, delimiter=','):
+                if not row or not row[0].strip():
+                    continue
+
                 row = row[0].split(';')
 
-                if not row[0] in bins_in_data:
+                if not row[0] or not row[0].strip():
+                    continue
                     data.append({
                         'bin': row[0] if len(row) > 0 else None,
                         'payment_system': row[1] if len(row) > 1 else '',

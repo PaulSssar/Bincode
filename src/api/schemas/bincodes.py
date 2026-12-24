@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class Bincodes(BaseModel):
@@ -15,8 +15,7 @@ class Bincodes(BaseModel):
 
 
 class BinInDB(Bincodes):
-    class ConfigDict:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class PaginatedBinCodes(BaseModel):

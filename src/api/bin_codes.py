@@ -20,7 +20,7 @@ bincodes_router = APIRouter()
     status_code=HTTPStatus.OK
 )
 async def get_list_bincodes(
-        offset: Annotated[int, Query(gte=0, lt=10000000)] = 0,
+        offset: Annotated[int, Query(ge=0, lt=10000000)] = 0,
         limit: Annotated[int, Query(gt=0, lt=10000)] = 50,
         #check_sign=Depends(Signature()),
         session=Depends(get_session),
@@ -40,12 +40,12 @@ async def get_by_bin(
             str,
             Query(pattern='^[0-9]{6,8}$')
         ],
+
         #check_sign=Depends(Signature()),
         session=Depends(get_session),
         bin_code_service: Annotated[BinCodeWebServices, Query()] = settings.DEFAULT_BINCODES_SERVICE):
     data = await BinCodeInterface(session, bin_code_service).get_by_bin(bin_code)
     return data
-
 
 @bincodes_router.get(
     '/update_bin',
